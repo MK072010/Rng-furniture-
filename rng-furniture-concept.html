@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>RNG Furniture — Crafting Spaces That Inspire (Concept Preview)</title>
+<meta name="description" content="RNG Furniture — premium home, office, modular and institutional furniture. Concept preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --onyx:#0b0b0a;
+    --charcoal:#161310;
+    --warm-white:#f8f6f2;
+    --paper:#f1ede5;
+    --walnut:#5c3a21;
+    --walnut-light:#8b5a3c;
+    --champagne:#c9a664;
+    --champagne-light:#e6d5a8;
+    --line: rgba(201,166,100,0.28);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--warm-white);
+    color:var(--onyx);
+    font-family:'Manrope', sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--champagne); color:var(--onyx); }
+  h1,h2,h3,.display{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+  .mono{ font-family:'Space Mono', monospace; letter-spacing:0.08em; text-transform:uppercase; }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+
+  /* ---------- utility ---------- */
+  .wrap{ max-width:1320px; margin:0 auto; padding:0 clamp(20px,5vw,64px); }
+  .section{ position:relative; padding:clamp(70px,11vw,150px) 0; }
+  .dark{ background:var(--onyx); color:var(--warm-white); }
+  .charcoal-bg{ background:var(--charcoal); color:var(--warm-white); }
+  .paper{ background:var(--paper); }
+  .eyebrow{
+    font-size:11px; color:var(--walnut); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .dark .eyebrow, .charcoal-bg .eyebrow{ color:var(--champagne-light); }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:currentColor; opacity:.6; }
+  .headline{ font-size:clamp(30px,4.4vw,54px); line-height:1.06; }
+  .sub{ font-size:16px; line-height:1.7; color:rgba(11,11,10,0.6); max-width:560px; margin-top:18px; }
+  .dark .sub, .charcoal-bg .sub{ color:rgba(248,246,242,0.62); }
+
+  /* ---------- signature: joinery corner marks ---------- */
+  .joinery{ position:relative; }
+  .joinery::before, .joinery::after,
+  .joinery .jm-tl, .joinery .jm-br { display:none; }
+  .jframe{ position:relative; }
+  .jframe .corner{
+    position:absolute; width:22px; height:22px; border-color:var(--champagne); opacity:0; transition:opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  .jframe.in-view .corner{ opacity:1; }
+  .jframe .corner.tl{ top:-1px; left:-1px; border-top:1.5px solid; border-left:1.5px solid; }
+  .jframe .corner.tr{ top:-1px; right:-1px; border-top:1.5px solid; border-right:1.5px solid; }
+  .jframe .corner.bl{ bottom:-1px; left:-1px; border-bottom:1.5px solid; border-left:1.5px solid; }
+  .jframe .corner.br{ bottom:-1px; right:-1px; border-bottom:1.5px solid; border-right:1.5px solid; }
+
+  /* grain thread scroll indicator */
+  .grain-thread{
+    position:fixed; top:0; left:0; width:2px; height:100vh; z-index:60; pointer-events:none;
+    background:linear-gradient(to bottom, transparent, var(--champagne) 2%, var(--champagne) 98%, transparent);
+    transform-origin:top; transform:scaleY(0);
+  }
+
+  /* ---------- preloader ---------- */
+  #preloader{
+    position:fixed; inset:0; background:var(--onyx); z-index:200;
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px;
+    transition:opacity .8s var(--ease), visibility .8s var(--ease);
+  }
+  #preloader.hide{ opacity:0; visibility:hidden; }
+  .pl-mark{ font-family:'Fraunces',serif; font-size:15px; letter-spacing:0.35em; color:var(--champagne-light); text-transform:uppercase; }
+  .pl-line{ width:220px; height:1px; background:rgba(201,166,100,0.25); position:relative; overflow:hidden; }
+  .pl-line::after{
+    content:""; position:absolute; left:0; top:0; height:100%; width:0%;
+    background:var(--champagne); animation:pl-fill 1.6s var(--ease) forwards;
+  }
+  @keyframes pl-fill{ to{ width:100%; } }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:18px clamp(20px,5vw,64px);
+    display:flex; align-items:center; justify-content:space-between;
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    background:rgba(11,11,10,0.42);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:background .4s var(--ease), padding .4s var(--ease);
+  }
+  header.scrolled{ padding:12px clamp(20px,5vw,64px); background:rgba(11,11,10,0.72); }
+  .logo{ display:flex; align-items:center; gap:12px; }
+  .logo-mark{
+    width:34px; height:34px; border:1px solid var(--champagne); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; color:var(--champagne-light); font-size:14px;
+  }
+  .logo-text{ font-family:'Fraunces',serif; color:var(--warm-white); font-size:17px; letter-spacing:0.02em; }
+  .badge{
+    font-family:'Space Mono',monospace; font-size:9.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--champagne-light); border:1px solid rgba(201,166,100,0.4); border-radius:20px;
+    padding:4px 10px; margin-left:10px; background:rgba(201,166,100,0.08);
+  }
+  nav.links{ display:flex; gap:34px; }
+  nav.links a{
+    font-size:13px; color:rgba(248,246,242,0.72); position:relative; padding-bottom:3px;
+  }
+  nav.links a::after{ content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--champagne); transition:width .35s var(--ease); }
+  nav.links a:hover::after{ width:100%; }
+  nav.links a:hover{ color:var(--warm-white); }
+  .nav-right{ display:flex; align-items:center; gap:16px; }
+  .btn-ghost-nav{
+    font-size:12px; color:var(--warm-white); border:1px solid rgba(255,255,255,0.25); padding:9px 18px; border-radius:30px;
+    transition:border-color .3s var(--ease), background .3s var(--ease);
+  }
+  .btn-ghost-nav:hover{ border-color:var(--champagne); background:rgba(201,166,100,0.1); }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .burger span{ width:22px; height:1px; background:var(--warm-white); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:140px clamp(20px,5vw,64px) 90px; color:var(--warm-white); overflow:hidden;
+    background:
+      radial-gradient(ellipse 90% 60% at 30% 15%, rgba(201,166,100,0.14), transparent 60%),
+      linear-gradient(180deg, #0e0d0b 0%, #171310 55%, #0b0b0a 100%);
+  }
+  .hero-grain{
+    position:absolute; inset:0; opacity:0.5; mix-blend-mode:overlay;
+    background-image:
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px),
+      radial-gradient(ellipse 70% 50% at 70% 40%, rgba(139,90,60,0.35), transparent 65%);
+  }
+  .hero-silhouette{
+    position:absolute; right:-6%; bottom:-8%; width:min(58vw,780px); opacity:0.9;
+    filter:drop-shadow(0 40px 80px rgba(0,0,0,0.6));
+    animation:float-slow 9s ease-in-out infinite;
+  }
+  @keyframes float-slow{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+  .hero-top-label{
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--champagne-light); opacity:0.85; margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(40px,7.2vw,96px); line-height:0.98; letter-spacing:-0.02em; max-width:920px;
+    font-weight:400;
+  }
+  .hero h1 em{ font-style:italic; color:var(--champagne-light); font-weight:300; }
+  .hero-sub{ margin-top:26px; font-size:clamp(14px,1.6vw,18px); color:rgba(248,246,242,0.68); max-width:460px; letter-spacing:0.01em; }
+  .hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; margin-top:44px; }
+  .btn{
+    padding:15px 30px; border-radius:40px; font-size:13px; font-weight:600; letter-spacing:0.02em;
+    display:inline-flex; align-items:center; gap:9px; transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), color .35s var(--ease);
+  }
+  .btn-primary{ background:var(--champagne); color:var(--onyx); }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 30px rgba(201,166,100,0.28); }
+  .btn-glass{
+    background:rgba(255,255,255,0.06); color:var(--warm-white); border:1px solid rgba(255,255,255,0.22);
+    backdrop-filter:blur(10px);
+  }
+  .btn-glass:hover{ background:rgba(255,255,255,0.12); transform:translateY(-3px); }
+  .btn-whatsapp{ background:#1e2b22; color:#d9f0e0; border:1px solid rgba(60,150,90,0.4); }
+  .btn-whatsapp:hover{ background:#22392a; transform:translateY(-3px); }
+  .hero-scroll{
+    position:absolute; bottom:28px; left:clamp(20px,5vw,64px); display:flex; align-items:center; gap:10px;
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(248,246,242,0.5);
+  }
+  .hero-scroll .stem{ width:1px; height:34px; background:linear-gradient(var(--champagne), transparent); animation:stem 2s ease-in-out infinite; }
+  @keyframes stem{ 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+
+  /* placeholder photography panels */
+  .photo{
+    position:relative; overflow:hidden; border-radius:2px; background:
+      linear-gradient(135deg, var(--walnut) 0%, #3c2716 45%, var(--charcoal) 100%);
+  }
+  .photo::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(95deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 2px, transparent 7px),
+      radial-gradient(ellipse 60% 45% at 30% 25%, rgba(201,166,100,0.28), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,0,0,0.5), transparent 60%);
+  }
+  .photo::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 0 60px rgba(0,0,0,0.5); }
+  .photo .ptag{
+    position:absolute; bottom:12px; left:12px; z-index:2; font-family:'Space Mono',monospace; font-size:9px;
+    letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.55);
+    border:1px solid rgba(255,255,255,0.25); padding:4px 8px; border-radius:20px; backdrop-filter:blur(6px);
+    background:rgba(0,0,0,0.2);
+  }
+  .photo.light{ background:linear-gradient(135deg, #cbb992 0%, #a9895c 45%, #7c5a38 100%); }
+  .photo.light::before{ background-image:
+      repeating-linear-gradient(95deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 2px, transparent 7px),
+      radial-gradient(ellipse 60% 45% at 30% 20%, rgba(255,255,255,0.35), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 85%, rgba(0,0,0,0.25), transparent 60%);
+  }
+
+  /* ---------- section heading row ---------- */
+  .head-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap; margin-bottom:56px; }
+
+  /* ---------- collections ---------- */
+  .collections-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .coll-card{
+    position:relative; height:420px; overflow:hidden; cursor:pointer;
+    opacity:0; transform:translateY(36px); transition:opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .coll-card.in-view{ opacity:1; transform:translateY(0); }
+  .coll-card .photo{ position:absolute; inset:0; transition:transform .8s var(--ease); }
+  .coll-card:hover .photo{ transform:scale(1.08); }
+  .coll-card .overlay{
+    position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; padding:26px;
+    background:linear-gradient(180deg, transparent 40%, rgba(11,11,10,0.85) 100%);
+  }
+  .coll-card .num{ font-family:'Space Mono',monospace; font-size:11px; color:var(--champagne-light); letter-spacing:0.15em; }
+  .coll-card h3{ color:var(--warm-white); font-size:22px; margin-top:8px; }
+  .coll-card .arrow{
+    margin-top:14px; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.3);
+    display:flex; align-items:center; justify-content:center; color:var(--warm-white); opacity:0; transform:translateX(-6px);
+    transition:all .4s var(--ease);
+  }
+  .coll-card:hover .arrow{ opacity:1; transform:translateX(0); border-color:var(--champagne); background:rgba(201,166,100,0.15); }
+
+  /* ---------- showcase (floating cards) ---------- */
+  .showcase-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:22px; }
+  .float-card{
+    background:var(--onyx); position:relative; overflow:hidden; border-radius:2px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .float-card:hover{ transform:translateY(-10px); box-shadow:0 40px 80px -20px rgba(0,0,0,0.6); }
+  .float-card.a{ grid-column:span 4; height:520px; }
+  .float-card.b{ grid-column:span 2; height:250px; }
+  .float-card.c{ grid-column:span 2; height:250px; }
+  .float-card .photo{ position:absolute; inset:0; }
+  .float-card .info{
+    position:absolute; left:20px; bottom:20px; right:20px; z-index:2; color:var(--warm-white);
+    display:flex; justify-content:space-between; align-items:flex-end;
+  }
+  .float-card .info h4{ font-family:'Fraunces',serif; font-size:19px; font-weight:400; }
+  .float-card .info .price{ font-family:'Space Mono',monospace; font-size:11px; color:var(--champagne-light); }
+
+  /* ---------- custom solutions ---------- */
+  .cust-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .steps{ margin-top:36px; display:flex; flex-direction:column; gap:0; }
+  .step{ display:flex; gap:20px; padding:22px 0; border-top:1px solid var(--line); }
+  .step:last-child{ border-bottom:1px solid var(--line); }
+  .step .sn{ font-family:'Space Mono',monospace; font-size:12px; color:var(--champagne); padding-top:3px; }
+  .step h4{ font-size:16px; font-weight:600; margin-bottom:6px; }
+  .step p{ font-size:14px; color:rgba(11,11,10,0.6); line-height:1.6; }
+
+  /* ---------- manufacturing ---------- */
+  .stat-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:30px; margin-top:60px; }
+  .stat{ border-top:1px solid rgba(255,255,255,0.15); padding-top:18px; }
+  .stat .num{ font-family:'Fraunces',serif; font-size:clamp(32px,3.4vw,46px); color:var(--champagne-light); }
+  .stat .lbl{ font-size:12px; color:rgba(248,246,242,0.55); margin-top:6px; }
+
+  /* ---------- why choose ---------- */
+  .why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(11,11,10,0.08); margin-top:10px; }
+  .why-card{ background:var(--paper); padding:38px 28px; transition:background .4s var(--ease); }
+  .why-card:hover{ background:var(--warm-white); }
+  .why-icon{ width:40px; height:40px; border:1px solid var(--walnut); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:22px; color:var(--walnut); }
+  .why-card h4{ font-size:17px; margin-bottom:10px; }
+  .why-card p{ font-size:13.5px; line-height:1.6; color:rgba(11,11,10,0.6); }
+
+  /* ---------- reviews ---------- */
+  .reviews-track{ display:flex; gap:22px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; }
+  .reviews-track::-webkit-scrollbar{ height:3px; }
+  .reviews-track::-webkit-scrollbar-thumb{ background:var(--champagne); }
+  .review-card{
+    min-width:340px; scroll-snap-align:start; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+    border-radius:4px; padding:30px; backdrop-filter:blur(10px);
+  }
+  .stars{ color:var(--champagne); font-size:13px; letter-spacing:2px; margin-bottom:16px; }
+  .review-card p{ font-size:14.5px; line-height:1.7; color:rgba(248,246,242,0.78); }
+  .review-who{ margin-top:22px; display:flex; align-items:center; gap:12px; }
+  .review-who .av{ width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--champagne),var(--walnut)); }
+  .review-who .n{ font-size:13px; color:var(--warm-white); }
+  .review-who .r{ font-size:11px; color:rgba(248,246,242,0.5); }
+
+  /* ---------- gallery ---------- */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:170px; gap:14px; }
+  .g-item{ position:relative; overflow:hidden; grid-row:span 1; }
+  .g-item:nth-child(1){ grid-row:span 2; grid-column:span 2; }
+  .g-item:nth-child(4){ grid-row:span 2; }
+  .g-item:nth-child(6){ grid-column:span 2; }
+  .g-item .photo{ position:absolute; inset:0; transition:transform .6s var(--ease); }
+  .g-item:hover .photo{ transform:scale(1.06); }
+
+  /* ---------- enquiry / contact ---------- */
+  .enquiry-panel{
+    display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  }
+  .enquiry-left{ padding:56px; background:var(--onyx); color:var(--warm-white); }
+  .enquiry-right{ padding:56px; background:var(--paper); }
+  .wa-cta{
+    display:flex; align-items:center; gap:16px; margin-top:30px; padding:18px 22px; border-radius:60px;
+    background:#152018; border:1px solid rgba(60,150,90,0.35); width:fit-content; transition:transform .3s var(--ease), background .3s var(--ease);
+  }
+  .wa-cta:hover{ transform:translateY(-2px); background:#1a271f; }
+  .wa-icon{ width:38px; height:38px; border-radius:50%; background:#25d366; display:flex; align-items:center; justify-content:center; }
+  .field{ margin-bottom:18px; }
+  .field label{ font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(11,11,10,0.5); display:block; margin-bottom:8px; }
+  .field input, .field select, .field textarea{
+    width:100%; background:transparent; border:none; border-bottom:1px solid rgba(11,11,10,0.25); padding:10px 2px;
+    font-family:'Manrope',sans-serif; font-size:14.5px; color:var(--onyx); outline:none; transition:border-color .3s var(--ease);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--walnut); }
+  .field textarea{ resize:vertical; min-height:70px; }
+  .submit-btn{
+    margin-top:14px; background:var(--walnut); color:var(--warm-white); padding:14px 30px; border:none; border-radius:40px;
+    font-size:13px; font-weight:600; transition:background .3s var(--ease), transform .3s var(--ease);
+  }
+  .submit-btn:hover{ background:var(--onyx); transform:translateY(-2px); }
+
+  .map-wrap{ position:relative; height:420px; overflow:hidden; border:1px solid var(--line); }
+  .map-fake{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(rgba(11,11,10,0.03) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, rgba(11,11,10,0.03) 1px, transparent 1px) 0 0/40px 40px,
+      var(--paper);
+  }
+  .map-pin{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center;
+  }
+  .map-pin .dot{ width:16px; height:16px; border-radius:50% 50% 50% 0; background:var(--walnut); transform:rotate(-45deg); box-shadow:0 0 0 6px rgba(92,58,33,0.15); }
+  .map-pin .card{
+    margin-top:14px; background:var(--onyx); color:var(--warm-white); padding:14px 18px; border-radius:6px; text-align:center; min-width:190px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  }
+  .map-pin .card .t{ font-family:'Fraunces',serif; font-size:14px; }
+  .map-pin .card .a{ font-size:11px; color:rgba(248,246,242,0.6); margin-top:4px; }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--onyx); color:rgba(248,246,242,0.7); padding:80px 0 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .foot-grid h5{ color:var(--warm-white); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px; }
+  .foot-grid ul{ list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .foot-grid a{ font-size:13.5px; color:rgba(248,246,242,0.6); transition:color .3s; }
+  .foot-grid a:hover{ color:var(--champagne-light); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:12px; color:rgba(248,246,242,0.4); flex-wrap:wrap; gap:14px; }
+  .foot-badge{ display:flex; align-items:center; gap:8px; }
+
+  /* whatsapp floating */
+  .wa-float{
+    position:fixed; right:24px; bottom:24px; z-index:90; width:58px; height:58px; border-radius:50%; background:#25d366;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(37,211,102,0.4);
+    animation:pulse-wa 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse-wa{ 0%,100%{ box-shadow:0 10px 30px rgba(37,211,102,0.35); } 50%{ box-shadow:0 10px 40px rgba(37,211,102,0.6); } }
+
+  /* reveal */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    nav.links{ display:none; }
+    .collections-grid{ grid-template-columns:repeat(2,1fr); }
+    .showcase-grid{ grid-template-columns:repeat(2,1fr); }
+    .float-card.a{ grid-column:span 2; height:360px; }
+    .float-card.b, .float-card.c{ grid-column:span 1; height:220px; }
+    .cust-grid{ grid-template-columns:1fr; gap:40px; }
+    .stat-row{ grid-template-columns:repeat(2,1fr); }
+    .why-grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+    .g-item:nth-child(1){ grid-column:span 2; }
+    .enquiry-panel{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px){
+    .collections-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .hero{ padding-top:120px; }
+    .foot-grid{ grid-template-columns:1fr; }
+    .burger{ display:flex; }
+    .grain-thread{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="preloader">
+  <div class="pl-mark">RNG Furniture</div>
+  <div class="pl-line"></div>
+</div>
+
+<div class="grain-thread" id="grainThread"></div>
+
+<header id="siteHeader">
+  <div class="logo">
+    <div class="logo-mark">R</div>
+    <div class="logo-text">RNG Furniture</div>
+    <span class="badge">Concept Preview</span>
+  </div>
+  <nav class="links">
+    <a href="#collections">Collections</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#custom">Custom</a>
+    <a href="#manufacturing">Manufacturing</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a href="#contact" class="btn-ghost-nav">Get Quote</a>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-top-label">Home &nbsp;·&nbsp; Office &nbsp;·&nbsp; Institutional &nbsp;·&nbsp; Est. Craftsmanship</div>
+  <h1 class="reveal in-view">Crafting Spaces<br>That <em>Inspire</em></h1>
+  <p class="hero-sub reveal in-view">Premium Home • Office • Custom Furniture — engineered with precision, finished by hand, built for how you actually live and work.</p>
+  <div class="hero-ctas reveal in-view">
+    <a href="#collections" class="btn btn-primary">Explore Collection</a>
+    <a href="#contact" class="btn btn-glass">Get Quote</a>
+    <a href="#" class="btn btn-whatsapp">WhatsApp Us</a>
+  </div>
+  <div class="hero-scroll"><div class="stem"></div>Scroll</div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="section" id="collections">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="eyebrow">Featured Collections</div>
+        <h2 class="headline">Four disciplines,<br>one standard.</h2>
+      </div>
+      <p class="sub">From a single reading chair to a full institutional rollout — every collection shares the same joinery, materials and finishing standard.</p>
+    </div>
+    <div class="collections-grid">
+      <div class="coll-card reveal">
+        <div class="photo"><div class="ptag">Photography Placeholder</div></div>
+        <div class="overlay">
+          <div class="num">01</div>
+          <h3>Sofas &amp; Seating</h3>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+      <div class="coll-card reveal">
+        <div class="photo light"><div class="ptag">Photography Placeholder</div></div>
+        <div class="overlay">
+          <div class="num">02</div>
+          <h3>Office Furniture</h3>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+      <div class="coll-card reveal">
+        <div class="photo"><div class="ptag">Photography Placeholder</div></div>
+        <div class="overlay">
+          <div class="num">03</div>
+          <h3>Modular Furniture</h3>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+      <div class="coll-card reveal">
+        <div class="photo light"><div class="ptag">Photography Placeholder</div></div>
+        <div class="overlay">
+          <div class="num">04</div>
+          <h3>School &amp; Institutional</h3>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="section dark" id="showcase">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="eyebrow">Premium Product Showcase</div>
+        <h2 class="headline">Pieces worth<br>the second look.</h2>
+      </div>
+    </div>
+    <div class="showcase-grid">
+      <div class="float-card a reveal jframe">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="photo"><div class="ptag">Photography Placeholder</div></div>
+        <div class="info"><h4>The Amara Lounge Sofa</h4><span class="price">Walnut · Boucle</span></div>
+      </div>
+      <div class="float-card b reveal jframe">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="photo light"><div class="ptag">Photography Placeholder</div></div>
+        <div class="info"><h4>Director's Desk</h4><span class="price">Solid Oak</span></div>
+      </div>
+      <div class="float-card c reveal jframe">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="photo"><div class="ptag">Photography Placeholder</div></div>
+        <div class="info"><h4>Modular Shelf System</h4><span class="price">Configurable</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM SOLUTIONS -->
+<section class="section" id="custom">
+  <div class="wrap cust-grid">
+    <div class="reveal">
+      <div class="eyebrow">Custom Furniture Solutions</div>
+      <h2 class="headline">Designed around<br>your floor plan.</h2>
+      <p class="sub">Send us a space, a sketch, or a Pinterest board — our design team turns it into working drawings, a materials palette, and a piece built to your dimensions.</p>
+      <div class="steps">
+        <div class="step"><div class="sn">01</div><div><h4>Consultation</h4><p>We understand the space, usage and style direction.</p></div></div>
+        <div class="step"><div class="sn">02</div><div><h4>Design &amp; Drawing</h4><p>Detailed technical drawings and material samples for approval.</p></div></div>
+        <div class="step"><div class="sn">03</div><div><h4>Handcrafted Production</h4><p>Built in-house under strict quality checkpoints.</p></div></div>
+        <div class="step"><div class="sn">04</div><div><h4>White-Glove Delivery</h4><p>Installed and inspected on-site by our own team.</p></div></div>
+      </div>
+    </div>
+    <div class="photo reveal jframe" style="height:600px;">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="ptag">Photography Placeholder</div>
+    </div>
+  </div>
+</section>
+
+<!-- MANUFACTURING -->
+<section class="section charcoal-bg" id="manufacturing">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="eyebrow">Manufacturing Excellence</div>
+        <h2 class="headline">Built on the<br>factory floor, not outsourced.</h2>
+      </div>
+      <p class="sub">Every frame, joint and finish is produced and inspected in our own manufacturing facility — not assembled from third-party parts.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat reveal"><div class="num">25+</div><div class="lbl">Years of Craftsmanship</div></div>
+      <div class="stat reveal"><div class="num">1,00,000+</div><div class="lbl">Sq. Ft. Manufacturing Unit</div></div>
+      <div class="stat reveal"><div class="num">10,000+</div><div class="lbl">Installations Delivered</div></div>
+      <div class="stat reveal"><div class="num">100%</div><div class="lbl">In-House Quality Checks</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="section paper">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="eyebrow">Why Choose RNG</div>
+        <h2 class="headline">Four reasons designers<br>keep coming back.</h2>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon">◆</div><h4>Solid Material Only</h4><p>No particle-board shortcuts — solid wood and engineered hardwood cores throughout.</p></div>
+      <div class="why-card reveal"><div class="why-icon">◇</div><h4>Hand-Finished</h4><p>Every surface is sanded and finished by hand for a consistent, premium touch.</p></div>
+      <div class="why-card reveal"><div class="why-icon">○</div><h4>On-Time Delivery</h4><p>Production timelines tracked and communicated at every milestone.</p></div>
+      <div class="why-card reveal"><div class="why-icon">□</div><h4>After-Sales Care</h4><p>Structured warranty and dedicated service support post-installation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="eyebrow">Customer Reviews</div>
+        <h2 class="headline">What clients say<br>after delivery.</h2>
+      </div>
+    </div>
+    <div class="reviews-track reveal">
+      <div class="review-card"><div class="stars">★★★★★</div><p>"The finish quality is on another level — genuinely felt like a boutique European brand, not a local order."</p><div class="review-who"><div class="av"></div><div><div class="n">Private Residence, Client</div><div class="r">Home Furniture</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p>"Our entire office fit-out was handled end-to-end — measurement to installation — without a single delay."</p><div class="review-who"><div class="av"></div><div><div class="n">Corporate Office, Client</div><div class="r">Office Furniture</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p>"We needed durable, uniform desks for 40 classrooms. RNG delivered on schedule with consistent quality across every unit."</p><div class="review-who"><div class="av"></div><div><div class="n">Educational Institution</div><div class="r">Institutional Furniture</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p>"Custom modular storage that actually fit our irregular wall — the design team measured twice and got it exactly right."</p><div class="review-who"><div class="av"></div><div><div class="n">Private Residence, Client</div><div class="r">Modular Furniture</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="eyebrow">Gallery</div>
+        <h2 class="headline">Inside the showroom.</h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item reveal"><div class="photo"><div class="ptag">Photography Placeholder</div></div></div>
+      <div class="g-item reveal"><div class="photo light"><div class="ptag">Photography Placeholder</div></div></div>
+      <div class="g-item reveal"><div class="photo"><div class="ptag">Photography Placeholder</div></div></div>
+      <div class="g-item reveal"><div class="photo light"><div class="ptag">Photography Placeholder</div></div></div>
+      <div class="g-item reveal"><div class="photo"><div class="ptag">Photography Placeholder</div></div></div>
+      <div class="g-item reveal"><div class="photo light"><div class="ptag">Photography Placeholder</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY + CONTACT -->
+<section class="section paper" id="contact">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <div class="eyebrow">Contact &amp; Enquiry</div>
+        <h2 class="headline">Let's plan your space.</h2>
+      </div>
+    </div>
+    <div class="enquiry-panel reveal">
+      <div class="enquiry-left">
+        <div class="eyebrow">WhatsApp Enquiry</div>
+        <h3 style="font-size:26px; max-width:360px;">Fastest way to get a quote is a message.</h3>
+        <p class="sub">Share your requirement, room dimensions or reference photo — our team replies within the same business day.</p>
+        <a href="#" class="wa-cta">
+          <div class="wa-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.06-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="#0b0b0a" fill-opacity="0.0"/><path d="M17.4 14.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.22 1.35.19 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" fill="#0b0b0a"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px; color:var(--warm-white);">Message on WhatsApp</div>
+            <div style="font-size:11px; color:rgba(248,246,242,0.5);">Typically replies within hours</div>
+          </div>
+        </a>
+      </div>
+      <div class="enquiry-right">
+        <div class="field"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="field"><label>Phone / Email</label><input type="text" placeholder="Contact detail"></div>
+        <div class="field"><label>Interested In</label>
+          <select><option>Home Furniture</option><option>Office Furniture</option><option>Modular Furniture</option><option>Institutional Furniture</option><option>Custom Project</option></select>
+        </div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us about your space..."></textarea></div>
+        <button class="submit-btn">Request Quote</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow reveal">Visit the Showroom</div>
+    <div class="map-wrap reveal">
+      <div class="map-fake"></div>
+      <div class="map-pin">
+        <div class="card"><div class="t">RNG Furniture</div><div class="a">Showroom &amp; Manufacturing Unit</div></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-text" style="margin-bottom:14px;">RNG Furniture</div>
+        <p style="font-size:13.5px; color:rgba(248,246,242,0.55); max-width:280px; line-height:1.7;">Premium home, office, modular and institutional furniture — designed, manufactured and installed end-to-end.</p>
+      </div>
+      <div>
+        <h5>Collections</h5>
+        <ul><li><a href="#">Sofas &amp; Seating</a></li><li><a href="#">Office Furniture</a></li><li><a href="#">Modular Furniture</a></li><li><a href="#">Institutional</a></li></ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul><li><a href="#">Manufacturing</a></li><li><a href="#">Custom Projects</a></li><li><a href="#">Gallery</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+      <div>
+        <h5>Get in Touch</h5>
+        <ul><li><a href="#">WhatsApp Enquiry</a></li><li><a href="#">Request a Quote</a></li><li><a href="#">Showroom Visit</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 RNG Furniture. All rights reserved.</div>
+      <div class="foot-badge"><span class="badge" style="margin-left:0;">Concept Preview — Not the Official Site</span></div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M17.4 14.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.22 1.35.19 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.06-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.15a8.12 8.12 0 01-4.14-1.13l-.3-.18-3.09.81.82-3-.19-.31A8.15 8.15 0 1120.15 12 8.16 8.16 0 0112 20.15z" fill="#0b0b0a"/></svg>
+</a>
+
+<script>
+  // preloader
+  window.addEventListener('load', ()=>{
+    setTimeout(()=>{ document.getElementById('preloader').classList.add('hide'); }, 1400);
+  });
+
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  const thread = document.getElementById('grainThread');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('scrolled', window.scrollY > 40);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = h > 0 ? window.scrollY / h : 0;
+    thread.style.transform = `scaleY(${p})`;
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+    });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal, .coll-card, .jframe').forEach(el=>io.observe(el));
+
+  // subtle parallax on hero silhouette not present; float cards tilt on mousemove
+  document.querySelectorAll('.float-card').forEach(card=>{
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - 0.5;
+      const y = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `translateY(-6px) rotateX(${y*-4}deg) rotateY(${x*4}deg)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
+  });
+</script>
+
+</body>
+</html>
